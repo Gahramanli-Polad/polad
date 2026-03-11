@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polad ❤️ Aynur - Məhəbbət Dünyası</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fda085 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out 3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .opening-flower {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            z-index: 1000;
+            animation: flower-open 3s ease-in-out forwards;
+        }
+
+        .opening-petal {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+            opacity: 0;
+            animation: petal-open 2s ease-in-out forwards;
+        }
+
+        .opening-petal:nth-child(1) { transform: rotate(0deg) translateY(0) scale(0); animation-delay: 0.5s; }
+        .opening-petal:nth-child(2) { transform: rotate(72deg) translateY(0) scale(0); animation-delay: 0.7s; }
+        .opening-petal:nth-child(3) { transform: rotate(144deg) translateY(0) scale(0); animation-delay: 0.9s; }
+        .opening-petal:nth-child(4) { transform: rotate(216deg) translateY(0) scale(0); animation-delay: 1.1s; }
+        .opening-petal:nth-child(5) { transform: rotate(288deg) translateY(0) scale(0); animation-delay: 1.3s; }
+        .opening-petal:nth-child(6) { transform: rotate(36deg) translateY(0) scale(0); animation-delay: 1.5s; }
+        .opening-petal:nth-child(7) { transform: rotate(108deg) translateY(0) scale(0); animation-delay: 1.7s; }
+        .opening-petal:nth-child(8) { transform: rotate(180deg) translateY(0) scale(0); animation-delay: 1.9s; }
+
+        @keyframes flower-open {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); }
+        }
+
+        @keyframes petal-open {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { transform: translateY(-20px) scale(0.5); opacity: 0.7; }
+            100% { transform: translateY(-40px) scale(1); opacity: 1; }
+        }
+
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd700, #ffb347);
+            border-radius: 50%;
+            opacity: 0;
+            animation: center-appear 1s ease-in-out 2s forwards;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes center-appear {
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .title-3d {
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+            text-shadow: 
+                0 1px 0 #ccc,
+                0 2px 0 #c9c9c9,
+                0 3px 0 #bbb,
+                0 4px 0 #b9b9b9,
+                0 5px 0 #aaa,
+                0 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                0 1px 3px rgba(0,0,0,.3),
+                0 3px 5px rgba(0,0,0,.2),
+                0 5px 10px rgba(0,0,0,.25),
+                0 10px 10px rgba(0,0,0,.2),
+                0 20px 20px rgba(0,0,0,.15);
+            animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate, title-appear 1s ease-in-out 4s forwards;
+            transform-style: preserve-3d;
+            transform: rotateX(10deg);
+            opacity: 0;
+        }
+
+        @keyframes title-appear {
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotateX(10deg) translateY(0px); }
+            50% { transform: rotateX(10deg) translateY(-20px); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6; }
+        }
+
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            transform: rotate(-45deg);
+            animation: heartbeat 1.5s ease-in-out infinite, float-up 4s ease-in-out infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 15px;
+            top: 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.1); }
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(-45deg) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(-45deg) scale(1); opacity: 0; }
+        }
+
+        .flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            animation: rotate-flower 8s linear infinite, float-flower 6s ease-in-out infinite;
+        }
+
+        .petal {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(72deg); }
+        .petal:nth-child(3) { transform: rotate(144deg); }
+        .petal:nth-child(4) { transform: rotate(216deg); }
+        .petal:nth-child(5) { transform: rotate(288deg); }
+
+        @keyframes rotate-flower {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float-flower {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(0) translateX(40px); }
+            75% { transform: translateY(30px) translateX(20px); }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            max-width: 600px;
+            text-align: center;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transform: rotateY(0deg);
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            opacity: 0;
+            animation: message-appear 1s ease-in-out forwards;
+        }
+
+        .message-box:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        .message-box:nth-child(3) {
+            animation-delay: 7s;
+        }
+
+        @keyframes message-appear {
+            from { opacity: 0; transform: rotateY(90deg) scale(0.5); }
+            to { opacity: 1; transform: rotateY(0deg) scale(1); }
+        }
+
+        .message-box:hover {
+            transform: rotateY(10deg) scale(1.05);
+        }
+
+        .romantic-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: text-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes text-glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.5); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.8); }
+        }
+
+        .cube-3d {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotate-cube 10s linear infinite;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 105, 180, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .cube-face:nth-child(1) { transform: translateZ(50px); }
+        .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(50px); }
+        .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(50px); }
+        .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(50px); }
+        .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(50px); }
+        .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(50px); }
+
+        @keyframes rotate-cube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .title-3d {
+                font-size: 2rem;
+                padding: 0 20px;
+            }
+            
+            .message-box {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .romantic-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Açılış çiçəyi -->
+    <div class="opening-flower">
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="opening-petal"></div>
+        <div class="flower-center"></div>
+    </div>
+
+    <div class="container">
+        <h1 class="title-3d">Polad ❤️ Aynur</h1>
+        
+        <div class="message-box">
+            <p class="romantic-text">
+                "Sənin gözlərin mənim üçün ən gözəl çiçəklərdir,<br>
+                Sənin ürəyim mənim üçün ən qiymətli hədiyyədir.<br>
+                Hər səhər səni düşünəndən doğan günəş kimi,<br>
+                Məhəbbətim sənə sonsuza qədər alov kimi."
+            </p>
+        </div>
+
+        <div class="message-box">
+            <p class="romantic-text">
+                "Aynur, sən mənim həyatımın ən rəngli çiçəyisən,<br>
+                Sənin təbəssümüm mənim üçün ən parlaq günəşdir.<br>
+                Polad olaraq sənə qədər möhkəm sevgi and içirəm,<br>
+                Bu məhəbbət əbədi olacaq, heç vaxt sönməyəcək!"
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Hearts animation - başda gecikdirilir
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Flowers animation - başda gecikdirilir
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.top = Math.random() * 100 + '%';
+            
+            for (let i = 0; i < 5; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                flower.appendChild(petal);
+            }
+            
+            document.body.appendChild(flower);
+            
+            setTimeout(() => flower.remove(), 8000);
+        }
+
+        // Sparkles animation - başda gecikdirilir
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        // 3D Cube - gecikdirilir
+        function createCube() {
+            const cube = document.createElement('div');
+            cube.className = 'cube-3d';
+            cube.style.left = Math.random() * 80 + 10 + '%';
+            cube.style.top = Math.random() * 80 + 10 + '%';
+            
+            const faces = ['❤️', '🌹', '💕', '🌸', '💖', '✨'];
+            faces.forEach(emoji => {
+                const face = document.createElement('div');
+                face.className = 'cube-face';
+                face.textContent = emoji;
+                cube.appendChild(face);
+            });
+            
+            document.body.appendChild(cube);
+        }
+
+        // Açılış çiçəyini gizlət
+        function hideOpeningFlower() {
+            const openingFlower = document.querySelector('.opening-flower');
+            if (openingFlower) {
+                openingFlower.style.transition = 'opacity 1s ease-out';
+                openingFlower.style.opacity = '0';
+                setTimeout(() => openingFlower.remove(), 1000);
+            }
+        }
+
+        // Animasiyaları başlat - gecikdirilmiş şəkildə
+        setTimeout(() => {
+            setInterval(createHeart, 800);
+            setInterval(createFlower, 2000);
+            setInterval(createSparkle, 500);
+            
+            // İlk elementləri yarat
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createHeart(), i * 200);
+                setTimeout(() => createFlower(), i * 400);
+                setTimeout(() => createSparkle(), i * 100);
+            }
+            
+            createCube();
+        }, 4000);
+
+        // Açılış çiçəyini 4 saniyə sonra gizlət
+        setTimeout(hideOpeningFlower, 4000);
+
+        // Interactive 3D effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            document.querySelector('.container').style.transform = 
+                `rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+
+        // Touch effect for mobile
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const x = (touch.clientX / window.innerWidth - 0.5) * 20;
+            const y = (touch.clientY / window.innerHeight - 0.5) * 20;
+            
+            document.querySelector('.container').style.transform = 
+                `rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+    </script>
+</body>
+</html>
